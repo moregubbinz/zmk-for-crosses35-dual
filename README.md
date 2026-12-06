@@ -4,4 +4,4 @@
 
 ### Default Firmware Keymap
 
-![Keymap](./keymap-drawer/crosses.svg) 
+![Keymap](./keymap-drawer/crosses.svg?v=2)
