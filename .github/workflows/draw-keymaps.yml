@@ -2,27 +2,30 @@ name: Draw ZMK keymaps
 
 on:
   workflow_dispatch:
-
   push:
     paths:
       - "config/*.keymap"
+      - "config/**/*.dtsi"
+      - "config/**/*.overlay"
       - "keymap-drawer/crosses-layouts.dtsi"
-      - ".github/workflows/draw-keymaps.yml"
+      - "keymap-drawer/draw_crosses.py"
       - "keymap_drawer.config.yaml"
+      - ".github/workflows/draw-keymaps.yml"
+
+permissions:
+  contents: write
 
 jobs:
   draw:
-    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
-
-    permissions:
-      contents: write
-
-    with:
-      keymap_patterns: "config/crosses.keymap"
-      config_path: "keymap_drawer.config.yaml"
-      output_folder: "keymap-drawer"
-      west_config_path: ""
-      fail_on_error: true
-      # The firmware uses "Mouse" for both the Num and Bracket layers.
-      parse_args: "crosses:'--layer-names Base Lower Raise Num Bracket FuncBT AppNav ContextNav'"
-      draw_args: "crosses:'--dts-layout keymap-drawer/crosses-layouts.dtsi --layout-name gggw_crosses_36_layout'"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install keymap-drawer==0.23.0
+      - run: python keymap-drawer/draw_crosses.py
+      - uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: Render Crosses keymap
+          file_pattern: keymap-drawer/crosses.svg keymap-drawer/crosses.yaml
