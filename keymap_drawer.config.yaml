@@ -104,6 +104,10 @@ parse_config:
     "&mkp RCLK":
       tap: $$mdi:mouse-right-click$$
       hold: "right"
+    "&mkp MB4": Mouse 4
+    "&mkp MB5": Mouse 5
+    "&studio_unlock": Studio Unlock
+    "&app_hold 6": AppNav
   sticky_label: $$mdi:gesture-tap-hold$$
   toggle_label: toggle
   tap_toggle_label: tap-toggle
@@ -195,22 +199,42 @@ parse_config:
     TAB: $$mdi:keyboard-tab$$
     SPACE: $$mdi:keyboard-space$$
     BSPC: $$mdi:backspace$$
-    LCTRL: $$mdi:apple-keyboard-control$$
-    LALT: $$mdi:apple-keyboard-option$$
-    LSHIFT: $$mdi:apple-keyboard-shift$$
-    LSHFT: $$mdi:apple-keyboard-shift$$
-    LCMD: $$mdi:apple-keyboard-command$$
-    RCTRL: $$mdi:apple-keyboard-control$$
-    RALT: $$mdi:apple-keyboard-option$$
-    RSHIFT: $$mdi:apple-keyboard-shift$$
-    RSHFT: $$mdi:apple-keyboard-shift$$
-    RCMD: $$mdi:apple-keyboard-command$$
-    UP: $$mdi:arrow-up-bold$$
-    DOWN: $$mdi:arrow-down-bold$$
-    LEFT: $$mdi:arrow-left-bold$$
-    RIGHT: $$mdi:arrow-right-bold$$
-    PG_UP: $$mdi:transfer-up$$
-    PG_DN: $$mdi:transfer-down$$
+    BACKSPACE: $$mdi:backspace$$
+    K_CONTEXT_MENU: Menu
+    LCTRL: L Ctrl
+    LEFT_CONTROL: L Ctrl
+    RCTRL: R Ctrl
+    RIGHT_CONTROL: R Ctrl
+    LALT: L Alt
+    LEFT_ALT: L Alt
+    RALT: R Alt
+    RIGHT_ALT: R Alt
+    LSHIFT: L Shift
+    LSHFT: L Shift
+    LEFT_SHIFT: L Shift
+    RSHIFT: R Shift
+    RSHFT: R Shift
+    RIGHT_SHIFT: R Shift
+    LCMD: L GUI
+    LGUI: L GUI
+    LEFT_GUI: L GUI
+    LEFT_WIN: L GUI
+    RCMD: R GUI
+    RGUI: R GUI
+    RIGHT_GUI: R GUI
+    RIGHT_WIN: R GUI
+    UP: &arrow_up $$mdi:arrow-up-bold$$
+    UP_ARROW: *arrow_up
+    DOWN: &arrow_down $$mdi:arrow-down-bold$$
+    DOWN_ARROW: *arrow_down
+    LEFT: &arrow_left $$mdi:arrow-left-bold$$
+    LEFT_ARROW: *arrow_left
+    RIGHT: &arrow_right $$mdi:arrow-right-bold$$
+    RIGHT_ARROW: *arrow_right
+    PG_UP: &page_up $$mdi:transfer-up$$
+    PAGE_UP: *page_up
+    PG_DN: &page_down $$mdi:transfer-down$$
+    PAGE_DOWN: *page_down
     BT_CLR: $$mdi:bluetooth-off$$
     BT_SEL: $$mdi:bluetooth-connect$$
   zmk_combos: {}
