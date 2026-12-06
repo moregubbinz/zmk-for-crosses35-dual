@@ -232,7 +232,7 @@ def draw_trackball(parent, x, y, side, origin, labels, notes):
                 fill="#f3f5f6", stroke="#b0b8c3")
     svg_element(trackball, "circle", cx=0, cy=58, r=21, fill="#202b3d")
     svg_element(trackball, "circle", cx=0, cy=57, r=18,
-                fill="url(#crosses-trackball-surface)", stroke="#263d55")
+                fill="url(#crosses-trackball-surface)", stroke="#6e1421")
     for direction, arrow, dx, dy, align in (
         ("Up", "↑", 0, 25, "above"),
         ("Left", "←", -92, 58, "center"),
@@ -260,7 +260,7 @@ def annotate(svg_path, names, triggers, details):
 
     gradient = svg_element(root.find(f"{{{SVG}}}defs"), "radialGradient",
                            id="crosses-trackball-surface", cx="32%", cy="26%", r="76%")
-    for offset, color in (("0%", "#afdef6"), ("31%", "#5ca8cc"), ("70%", "#307099"), ("100%", "#234359")):
+    for offset, color in (("0%", "#ffc2b9"), ("31%", "#ee5148"), ("70%", "#b41825"), ("100%", "#650d1b")):
         svg_element(gradient, "stop", offset=offset, stop_color=color)
 
     layers = []
