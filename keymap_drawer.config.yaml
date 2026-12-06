@@ -54,7 +54,7 @@ draw_config:
       translate: 8px 13px;
       font-size: 8px;
       opacity: 1.0;
-    } 
+    }
 
     .combo.text_with_symbol.tap {
       translate: -1px 1px;

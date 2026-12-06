@@ -6,7 +6,8 @@ on:
   push:
     paths:
       - "config/*.keymap"
-      - "config/*.dtsi"
+      - "keymap-drawer/crosses-layouts.dtsi"
+      - ".github/workflows/draw-keymaps.yml"
       - "keymap_drawer.config.yaml"
 
 jobs:
@@ -17,8 +18,11 @@ jobs:
       contents: write
 
     with:
-      keymap_patterns: "config/*.keymap"
+      keymap_patterns: "config/crosses.keymap"
       config_path: "keymap_drawer.config.yaml"
       output_folder: "keymap-drawer"
-      west_config_path: "config"
-      draw_args: "crosses:'--dts-layout config/crosses-layouts.dtsi --layout-name gggw_crosses_36_layout'"
+      west_config_path: ""
+      fail_on_error: true
+      # The firmware uses "Mouse" for both the Num and Bracket layers.
+      parse_args: "crosses:'--layer-names Base Lower Raise Num Bracket FuncBT AppNav ContextNav'"
+      draw_args: "crosses:'--dts-layout keymap-drawer/crosses-layouts.dtsi --layout-name gggw_crosses_36_layout'"
