@@ -208,10 +208,47 @@ def svg_element(parent, tag, **attrs):
     return ET.SubElement(parent, f"{{{SVG}}}{tag}", {key.replace("_", "-"): str(val) for key, val in attrs.items()})
 
 
-def svg_text(parent, x, y, content, size=14, weight=400, fill="#20304a"):
-    svg_element(parent, "text", x=x, y=y, style=(
-        f"text-anchor:start;font-size:{size}px;font-weight:{weight};fill:{fill};stroke:none"
-    )).text = content
+def label(parent, x, y, lines, width, *, size=12, bold=False):
+    """Set text on a neutral background that also reads in GitHub dark mode."""
+    height = len(lines) * 15 + 6
+    svg_element(parent, "rect", x=x - width / 2, y=y, width=width, height=height,
+                rx=6, fill="#f2f4f6", stroke="#c7cdd5")
+    for index, line in enumerate(lines):
+        text = svg_element(parent, "text", x=x, y=y + 11 + index * 15, style=(
+            f"text-anchor:middle;font-size:{size}px;font-weight:{700 if bold else 400};"
+            "fill:#202631;stroke:none"
+        ))
+        text.text = line
+    return height
+
+
+def draw_trackball(parent, x, y, side, origin, labels, notes):
+    trackball = svg_element(parent, "g", transform=f"translate({x:g}, {y:g})",
+                            **{"class": f"trackball trackball-{side.lower()}"})
+    svg_element(trackball, "title").text = f"{side} trackball"
+    svg_element(trackball, "rect", x=-28, y=33, width=56, height=54, rx=10,
+                fill="#d2d6dc", stroke="#969fab", stroke_width=1.5)
+    svg_element(trackball, "rect", x=-25, y=35, width=50, height=46, rx=9,
+                fill="#f3f5f6", stroke="#b0b8c3")
+    svg_element(trackball, "circle", cx=0, cy=58, r=21, fill="#202b3d")
+    svg_element(trackball, "circle", cx=0, cy=57, r=18,
+                fill="url(#crosses-trackball-surface)", stroke="#263d55")
+    for direction, arrow, dx, dy, align in (
+        ("Up", "↑", 0, 25, "above"),
+        ("Left", "←", -92, 58, "center"),
+        ("Right", "→", 92, 58, "center"),
+        ("Down", "↓", 0, 91, "below"),
+    ):
+        lines = textwrap.wrap(f"{arrow} {labels[direction]}", width=17)
+        height = len(lines) * 15 + 6
+        top = dy - height if align == "above" else dy - height / 2 if align == "center" else dy
+        direction_group = svg_element(trackball, "g", **{"data-direction": direction.lower()})
+        svg_element(direction_group, "title").text = f"{direction}: {labels[direction]}"
+        label(direction_group, dx, top, lines, 112, bold=True)
+
+    lines = [f"{side} trackball · {origin}"]
+    lines.extend(line for note in notes for line in textwrap.wrap(note, width=43))
+    return y + 132 + label(trackball, 0, 132, lines, 292)
 
 
 def annotate(svg_path, names, triggers, details):
@@ -220,38 +257,52 @@ def annotate(svg_path, names, triggers, details):
     svg = ET.parse(svg_path)
     root = svg.getroot()
     _, _, width, height = map(float, root.attrib["viewBox"].split())
-    panel_width = 410
-    root.set("width", str(int(width) + panel_width + 20))
-    root.set("viewBox", f"0 0 {int(width) + panel_width + 20} {height:g}")
-    for index, name in enumerate(names):
+
+    gradient = svg_element(root.find(f"{{{SVG}}}defs"), "radialGradient",
+                           id="crosses-trackball-surface", cx="32%", cy="26%", r="76%")
+    for offset, color in (("0%", "#afdef6"), ("31%", "#5ca8cc"), ("70%", "#307099"), ("100%", "#234359")):
+        svg_element(gradient, "stop", offset=offset, stop_color=color)
+
+    layers = []
+    for name in names:
         group = next(
-            group for group in root.iter(f"{{{SVG}}}g")
-            if any(label.get("id") == name for label in group.findall(f"{{{SVG}}}text"))
+            group for group in root.findall(f"{{{SVG}}}g")
+            if any(text.get("id") == name for text in group.findall(f"{{{SVG}}}text"))
         )
-        # The layer label and keys share a translated group in Keymap Drawer.
-        x = int(width) - 30
-        panel = svg_element(group, "g", transform=f"translate({x}, 12)", **{"class": "trackballs"})
-        svg_text(panel, 0, 16, "Layer activation", weight=700)
-        y = 38
-        for trigger in triggers[index] or ["No activation binding found"]:
-            for line in textwrap.wrap(trigger, width=54):
-                svg_text(panel, 0, y, line, size=13)
-                y += 16
-        y += 4
-        for side, (origin, labels, notes) in details[index].items():
-            note_lines = [line for note in notes for line in textwrap.wrap(note, width=56)]
-            card_height = 75 + 16 * len(note_lines)
-            svg_element(panel, "rect", x=0, y=y, width=panel_width, height=card_height, rx=8,
-                        style="fill:#f2f6fa;stroke:#c9d5e1;stroke-width:1")
-            svg_text(panel, 12, y + 16, f"{side} trackball", weight=700)
-            svg_text(panel, 200, y + 16, origin, size=12, fill="#435b76")
-            for column, pair in enumerate((("Up", "Down"), ("Left", "Right"))):
-                for row, direction in enumerate(pair):
-                    svg_text(panel, 12 + 188 * column, y + 38 + 18 * row,
-                             f"{direction} · {labels[direction]}", size=13)
-            for row, line in enumerate(note_lines):
-                svg_text(panel, 12, y + 76 + 16 * row, line, size=12, fill="#435b76")
-            y += card_height + 8
+        x, y = map(float, re.findall(r"-?[\d.]+", group.attrib["transform"]))
+        layers.append((group, x, y))
+
+    added_height = 0
+    for index, (group, x, y) in enumerate(layers):
+        group.set("transform", f"translate({x:g}, {y + added_height:g})")
+        # Use the original row spacing to place the balls immediately below the thumb keys.
+        row_end = layers[index + 1][2] if index + 1 < len(layers) else height
+        row_height = row_end - y
+        trackball_y = row_height + 12
+        if index == len(layers) - 1 and index > 0:
+            trackball_y = min(row_height, y - layers[index - 1][2]) + 12
+        trigger_lines = [
+            line for trigger in triggers[index] or ["No activation binding found"]
+            for line in textwrap.wrap(trigger, width=64)
+        ]
+        trigger_width = min(400, 24 + 6.5 * max(map(len, trigger_lines)))
+        header_height = label(group, width / 2 - x, 9, trigger_lines, trigger_width)
+        if header_height > 36:
+            offset = header_height - 36
+            for keys in group.findall(f"{{{SVG}}}g"):
+                keys.set("transform", f"translate(0, {offset}) " + keys.get("transform", ""))
+            trackball_y += offset
+
+        trackballs = svg_element(group, "g", **{"class": "trackballs"})
+        bottom = max(
+            draw_trackball(trackballs, width * fraction - x, trackball_y, side, *details[index][side])
+            for side, fraction in (("Left", 0.25), ("Right", 0.75))
+        )
+        added_height += max(0, bottom + 18 - row_height)
+
+    height += added_height
+    root.set("height", f"{height:g}")
+    root.set("viewBox", f"0 0 {width:g} {height:g}")
     svg.write(svg_path, encoding="unicode")
     with svg_path.open("a", encoding="utf-8") as stream:
         stream.write("\n")
