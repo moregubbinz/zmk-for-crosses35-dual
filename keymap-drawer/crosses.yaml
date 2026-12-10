@@ -346,3 +346,6 @@ combos:
 - p: [0, 1]
   k: {t: Base, h: toggle}
   l: [Minecraft]
+- p: [3, 4]
+  k: ESCAPE
+  l: [Minecraft]
