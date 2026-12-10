@@ -260,9 +260,16 @@
             key-positions = <28 29>;
         };
 
-        MinecraftToggle {
-            bindings = <&tog 8>;
+        minecraft_enter {
+            bindings = <&to 8>;
             key-positions = <0 1>;
+            layers = <0>;
+        };
+
+        minecraft_exit {
+            bindings = <&to 0>;
+            key-positions = <0 1>;
+            layers = <8>;
         };
     };
 
@@ -405,7 +412,7 @@
         };
 
         Minecraft {
-            display-name = "Base";
+            display-name = "Minecraft";
             bindings = <
 &kp SQT         &kp Q  &kp W  &kp E      &kp T    &kp Y      &kp U            &kp I      &kp O    &kp P
 &kp LEFT_SHIFT  &kp A  &kp S  &kp D      &kp G    &kp H      &kp J            &kp K      &kp L    &kp SQT
