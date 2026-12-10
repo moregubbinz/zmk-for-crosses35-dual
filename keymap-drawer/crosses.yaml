@@ -307,29 +307,29 @@ layers:
   - I
   - O
   - P
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - L Shift
   - A
   - S
   - D
   - G
   - H
-  - {t: J, h: R Ctrl}
-  - {t: K, h: R Alt}
-  - {t: L, h: R GUI}
-  - {t: '''', h: R Shift}
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - J
+  - K
+  - L
+  - ''''
+  - L Ctrl
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - C
   - V
   - B
-  - {t: N, h: Lower}
+  - N
   - M
   - ','
   - .
   - /
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - $$mdi:keyboard-space$$
-  - {t: '$$mdi:keyboard-tab$$', h: Num}
+  - $$mdi:keyboard-tab$$
   - {t: '$$mdi:keyboard-return$$', h: FuncBT}
   - {t: '$$mdi:backspace$$', h: Bracket}
   - DEL
