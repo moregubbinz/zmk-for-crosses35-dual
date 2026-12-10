@@ -297,7 +297,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   Minecraft:
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - ''''
   - Q
   - W
   - E
@@ -327,7 +327,7 @@ layers:
   - ','
   - .
   - /
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - I
   - $$mdi:keyboard-space$$
   - $$mdi:keyboard-tab$$
   - {t: '$$mdi:keyboard-return$$', h: FuncBT}
