@@ -259,6 +259,11 @@
             bindings = <&kp NON_US_BACKSLASH>;
             key-positions = <28 29>;
         };
+
+        MinecraftToggle {
+            bindings = <&sl 8>;
+            key-positions = <0 1>;
+        };
     };
 
     /*
