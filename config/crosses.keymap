@@ -271,6 +271,12 @@
             key-positions = <0 1>;
             layers = <8>;
         };
+
+        mcEsc {
+            bindings = <&kp ESCAPE>;
+            key-positions = <3 4>;
+            layers = <8>;
+        };
     };
 
     /*
