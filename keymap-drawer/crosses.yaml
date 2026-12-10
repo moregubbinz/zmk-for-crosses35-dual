@@ -297,8 +297,8 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   Minecraft:
-  - {t: '''', type: held}
-  - {t: Q, type: held}
+  - ''''
+  - Q
   - W
   - E
   - T
@@ -341,4 +341,4 @@ combos:
 - p: [28, 29]
   k: \
 - p: [0, 1]
-  k: {t: Minecraft, h: '$$mdi:gesture-tap-hold$$'}
+  k: {t: Minecraft, h: toggle}
