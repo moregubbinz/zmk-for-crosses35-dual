@@ -261,7 +261,7 @@
         };
 
         MinecraftToggle {
-            bindings = <&sl 8>;
+            bindings = <&tog 8>;
             key-positions = <0 1>;
         };
     };
