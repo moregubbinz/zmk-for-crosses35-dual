@@ -1,6 +1,6 @@
 layout: {zmk_keyboard: crosses, layout_name: gggw_crosses_36_layout}
 layers:
-  Default:
+  Base:
   - Q
   - W
   - E
@@ -342,3 +342,7 @@ combos:
   k: \
 - p: [0, 1]
   k: {t: Minecraft, h: toggle}
+  l: [Base]
+- p: [0, 1]
+  k: {t: Base, h: toggle}
+  l: [Minecraft]
