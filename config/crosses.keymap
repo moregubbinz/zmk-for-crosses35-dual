@@ -227,6 +227,13 @@
             tapping-term-ms = <200>;
             flavor = "tap-preferred";
         };
+
+        Toggle: Toggle {
+            compatible = "zmk,behavior-key-toggle";
+            label = "TOGGLE";
+            #binding-cells = <1>;
+            toggle-mode = "flip";
+        };
     };
 
     /*
